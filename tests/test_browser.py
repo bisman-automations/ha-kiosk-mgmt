@@ -129,7 +129,9 @@ _LOGIN = """
 _SPLASH_TEXT = "Starting remote administration"
 _LOGIN_HEADING = "Remote administration"
 _POLL_INTERVAL = 0.25
-_READY_TIMEOUT = 10.0
+# Generous: a cold headless Chrome on a busy CI runner can take well over
+# 10 seconds to load the page (one scheduled run timed out at 10).
+_READY_TIMEOUT = 30.0
 
 
 def _visible_lines(value: dict[str, Any]) -> list[str]:
